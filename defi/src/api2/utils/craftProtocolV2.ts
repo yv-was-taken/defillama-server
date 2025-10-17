@@ -238,18 +238,6 @@ export async function craftProtocolV2({
   // const debug_totalTime = performance.now() - debug_t0
   // sdk.log(`${protocolData.name} |${useHourlyData ? 'h' : 'd'}| #: ${historicalUsdTvl.length} ${historicalUsdTokenTvl.length} ${historicalTokenTvl.length} | Db: ${(debug_dbTimeAll / 1e3).toFixed(2)}s | All: ${(debug_totalTime / 1e3).toFixed(2)}s`)
 
-
-  if (!feMini && restrictResponseSize) {
-    const keyCount = getObjectKeyCount(response)
-    if (keyCount > 1.5e5) { // there are more than 150k keys
-      // console.log(`${response.name} Response size is too large: ${keyCount} keys. Limiting response size.`)
-      Object.keys(response?.chainTvls ?? {}).forEach((key) => {
-        response.chainTvls[key].tokensInUsd = null
-        response.chainTvls[key].tokens = null
-      })
-    }
-  }
-
   return response;
 }
 
